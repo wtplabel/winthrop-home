@@ -94,15 +94,31 @@
     overflow-x:hidden;
   }
 
-  /* rising bubbles */
+  /* living water: slow light moving through it */
+  .water-light { position:fixed; inset:-20%; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(38% 30% at 22% 12%, rgba(127,220,255,.20), rgba(127,220,255,0) 70%),
+      radial-gradient(30% 26% at 78% 30%, rgba(64,196,255,.16), rgba(64,196,255,0) 70%),
+      radial-gradient(46% 34% at 55% 82%, rgba(64,196,255,.10), rgba(64,196,255,0) 70%);
+    animation:waterdrift 26s ease-in-out infinite alternate;
+  }
+  @keyframes waterdrift {
+    from { transform:translate(-2.5%, -1.5%) scale(1); }
+    to   { transform:translate(2.5%, 2%) scale(1.06); }
+  }
+
+  /* bubbles: ambient drift + spurts, like a diver exhaling */
   .bubbles { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
   .bubbles i {
-    position:absolute; bottom:-40px; border-radius:50%;
-    border:1px solid rgba(216,241,255,.35);
-    background:radial-gradient(circle at 32% 30%, rgba(255,255,255,.28), rgba(255,255,255,.02) 62%);
-    animation:rise linear infinite;
+    position:absolute; bottom:-48px; border-radius:50%;
+    border:1px solid rgba(216,241,255,.38);
+    background:radial-gradient(circle at 32% 30%, rgba(255,255,255,.30), rgba(255,255,255,.02) 62%);
+    will-change:transform, opacity;
   }
-  @keyframes rise { to { transform:translateY(-115vh); } }
+  @media (prefers-reduced-motion: reduce) {
+    .water-light, .bubble, a.film, .cast a, .cast .tile { animation:none !important; }
+    .bubbles { display:none; }
+  }
 
   main { position:relative; z-index:1; max-width:720px; margin:0 auto; padding:44px 20px 84px; text-align:center; }
 
@@ -175,16 +191,8 @@
 </style>
 </head>
 <body>
-<div class="bubbles" aria-hidden="true">
-  <i style="left:6%;width:14px;height:14px;animation-duration:17s"></i>
-  <i style="left:16%;width:8px;height:8px;animation-duration:13s;animation-delay:-6s"></i>
-  <i style="left:28%;width:20px;height:20px;animation-duration:21s;animation-delay:-3s"></i>
-  <i style="left:44%;width:10px;height:10px;animation-duration:15s;animation-delay:-9s"></i>
-  <i style="left:58%;width:16px;height:16px;animation-duration:19s;animation-delay:-5s"></i>
-  <i style="left:70%;width:8px;height:8px;animation-duration:12s;animation-delay:-2s"></i>
-  <i style="left:82%;width:22px;height:22px;animation-duration:23s;animation-delay:-11s"></i>
-  <i style="left:92%;width:12px;height:12px;animation-duration:16s;animation-delay:-7s"></i>
-</div>
+<div class="water-light" aria-hidden="true"></div>
+<div class="bubbles" id="bubbles" aria-hidden="true"></div>
 
 <main>
   <img class="bubble" src="img/bubble.png" alt="Winthrop — Winthrop's School of Fish">
@@ -242,5 +250,57 @@
 </main>
 
 <img class="bug" src="img/bug.png" alt="W.T.P">
+<script>
+(function () {
+  var layer = document.getElementById('bubbles');
+  if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var live = 0, MAX = 90;
+  function bubble(x, size, dur, sway, delay) {
+    if (live >= MAX) return;
+    live++;
+    var b = document.createElement('i');
+    b.style.left = x + '%';
+    b.style.width = b.style.height = size + 'px';
+    b.style.opacity = '0';
+    layer.appendChild(b);
+    var t0 = null;
+    function step(ts) {
+      if (!t0) t0 = ts + delay;
+      var p = (ts - t0) / dur;
+      if (p < 0) { requestAnimationFrame(step); return; }
+      if (p >= 1) { b.remove(); live--; return; }
+      var y = -1.12 * window.innerHeight * (p * (2 - p) * 0.35 + p * 0.65); /* eases out near the top */
+      var wob = Math.sin(p * 9 + size) * sway * p;
+      var grow = 1 + p * 0.35; /* bubbles swell as they rise */
+      b.style.transform = 'translate(' + wob + 'px,' + y + 'px) scale(' + grow + ')';
+      b.style.opacity = String(Math.min(p * 6, 1) * (1 - Math.max(0, p - 0.82) / 0.18) * 0.95);
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  /* ambient: a few slow loners, all different sizes */
+  function ambient() {
+    bubble(4 + Math.random() * 92, 4 + Math.random() * 15,
+           13000 + Math.random() * 11000, 8 + Math.random() * 14, 0);
+    setTimeout(ambient, 1400 + Math.random() * 2600);
+  }
+  /* a spurt: a diver's exhale — a cluster erupts, then calm */
+  function spurt(big) {
+    var cx = 12 + Math.random() * 76;
+    var n = big ? 34 + Math.random() * 16 : 13 + Math.random() * 12;
+    for (var i = 0; i < n; i++) {
+      var spread = big ? 26 : 7;
+      bubble(cx + (Math.random() - 0.5) * spread,
+             3 + Math.pow(Math.random(), 1.6) * (big ? 30 : 22),
+             3400 + Math.random() * 3200, 10 + Math.random() * 22,
+             Math.random() * (big ? 900 : 550));
+    }
+    setTimeout(function () { spurt(Math.random() < 0.22); },
+               5500 + Math.random() * 6500);
+  }
+  ambient();
+  setTimeout(function () { spurt(false); }, 1600);
+})();
+</script>
 </body>
 </html>
