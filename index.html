@@ -236,6 +236,58 @@
     color: var(--soft);
     letter-spacing: 0.04em;
   }
+
+  .watch { margin-top: 44px; }
+
+  .watch a.film {
+    display: block;
+    background: var(--deep-2);
+    border: 2px solid var(--aqua);
+    border-radius: 20px;
+    color: var(--white);
+    text-decoration: none;
+    padding: 26px 24px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .watch a.film:active, .watch a.film:hover { background: #0d4d7a; }
+
+  .watch .play {
+    display: block;
+    font-size: 2rem;
+    color: var(--aqua);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .watch .film-title {
+    display: block;
+    font-weight: 700;
+    font-size: 1.3rem;
+    line-height: 1.35;
+  }
+
+  .watch .film-sub {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--aqua);
+  }
+
+  .friends {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+  }
+
+  .friends li {
+    padding: 9px 2px;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
 </style>
 </head>
 <body>
@@ -254,12 +306,18 @@
     <p class="definition">Winthrop is a seven-year-old bone fish who guides the children of Winthrop's School of Fish — the animated children's series presented by WTPLABEL — to a friend in every water on Earth.</p>
   </section>
 
-  <section class="bio" aria-label="About the series">
-    <p>Winthrop's School of Fish — presented by WTPLABEL.</p>
-    <p>"I'm Winthrop. I'm a seven-year-old bone fish. And I'll be your guide."</p>
-    <p>Under the water, in the Town of Treasure Triangle, there's a school, and every morning Winthrop and Winifred swim in with the whole class — singing. Then the map opens, and the day belongs to a friend. Punto, the whale shark, in Mexico. Posie, the seahorse, in Mallorca. Athena, the monk seal, in Greece. Lulu, the humpback whale, in Hawaii. Raye, the manta ray, at the Great Barrier Reef. Hana, the koi, in Japan. Rosa, the pink river dolphin, in the Amazon. Flo, the manatee, in Florida. Tusk, the narwhal, in the Arctic. Pip, the penguin, at the Cape. Hola, the sea lion, in the Galápagos. And Lundy, the puffin, on Puffin Island — along with other friends in our travels.</p>
-    <p>Coralee, the sea turtle, keeps the reef outside the Town of Treasure Triangle. The Spirit Squad holds the "Time Out" for the Land Line, with Coach West.</p>
-    <p>Join us at Winthrop's School of Fish.</p>
+  <section class="watch" aria-label="Watch">
+    <h2>Watch</h2>
+    <a class="film" href="https://youtu.be/atnNP5XG9mw">
+      <span class="play">&#9654;</span>
+      <span class="film-title">Welcome to the World of Winthrop's School of Fish</span>
+      <span class="film-sub">Meet the whole cast</span>
+    </a>
+    <a class="film" href="https://www.youtube.com/watch?v=0-eFYqSortc">
+      <span class="play">&#9654;</span>
+      <span class="film-title">The Curiosity Chant</span>
+      <span class="film-sub">Sing with Winthrop &amp; Winifred</span>
+    </a>
   </section>
 
   <section aria-label="The friends">
@@ -286,10 +344,13 @@
     </ul>
   </section>
 
-  <div class="door">
-    <a href="https://www.youtube.com/watch?v=0-eFYqSortc">Watch "The Curiosity Chant" on YouTube</a>
-    <a href="https://youtu.be/atnNP5XG9mw">Watch "Welcome to the World of Winthrop's School of Fish" on YouTube</a>
-  </div>
+  <section class="bio" aria-label="About the series">
+    <p>Winthrop's School of Fish — presented by WTPLABEL.</p>
+    <p>"I'm Winthrop. I'm a seven-year-old bone fish. And I'll be your guide."</p>
+    <p>Under the water, in the Town of Treasure Triangle, there's a school, and every morning Winthrop and Winifred swim in with the whole class — singing. Then the map opens, and the day belongs to a friend. Punto, the whale shark, in Mexico. Posie, the seahorse, in Mallorca. Athena, the monk seal, in Greece. Lulu, the humpback whale, in Hawaii. Raye, the manta ray, at the Great Barrier Reef. Hana, the koi, in Japan. Rosa, the pink river dolphin, in the Amazon. Flo, the manatee, in Florida. Tusk, the narwhal, in the Arctic. Pip, the penguin, at the Cape. Hola, the sea lion, in the Galápagos. And Lundy, the puffin, on Puffin Island — along with other friends in our travels.</p>
+    <p>Coralee, the sea turtle, keeps the reef outside the Town of Treasure Triangle. The Spirit Squad holds the "Time Out" for the Land Line, with Coach West.</p>
+    <p>Join us at Winthrop's School of Fish.</p>
+  </section>
 
   <footer>Winthrop's School of Fish — presented by WTPLABEL.<br>Winthrop's School of Fish is an animated children's series from WTPLABEL, set at a school under the water.</footer>
 </main>
