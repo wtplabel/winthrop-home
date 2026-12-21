@@ -98,8 +98,8 @@
   .bubbles { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
   .bubbles i {
     position:absolute; bottom:-40px; border-radius:50%;
-    border:1.5px solid rgba(216,241,255,.5);
-    background:radial-gradient(circle at 32% 30%, rgba(255,255,255,.55), rgba(255,255,255,.05) 60%);
+    border:1px solid rgba(216,241,255,.35);
+    background:radial-gradient(circle at 32% 30%, rgba(255,255,255,.28), rgba(255,255,255,.02) 62%);
     animation:rise linear infinite;
   }
   @keyframes rise { to { transform:translateY(-115vh); } }
@@ -146,16 +146,21 @@
   /* cast portrait tiles */
   .cast { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
   .cast a, .cast .tile {
-    display:block; text-decoration:none; color:var(--white);
-    border-radius:18px; overflow:hidden;
-    border:2.5px solid rgba(216,241,255,.85);
-    box-shadow:0 16px 36px rgba(0,0,0,.45);
+    position:relative; display:block; text-decoration:none; color:var(--white);
+    border-radius:20px; overflow:hidden;
+    border:3.5px solid #ffffff;
+    box-shadow:0 18px 40px rgba(0,0,0,.5), 0 0 26px rgba(64,196,255,.28);
     background:var(--deep2);
+    animation:float 8s ease-in-out infinite;
   }
+  .cast a:nth-child(2n) { animation-delay:-4s; }
   .cast img { display:block; width:100%; height:auto; }
-  .cast .who { padding:12px 12px 14px; }
-  .cast .name { display:block; font-weight:700; font-size:1.08rem; }
-  .cast .where { display:block; font-size:.88rem; color:var(--soft); margin-top:2px; }
+  .cast .who {
+    position:absolute; left:0; right:0; bottom:0; padding:26px 12px 12px;
+    background:linear-gradient(180deg, rgba(4,38,63,0), rgba(4,38,63,.88) 62%);
+  }
+  .cast .name { display:block; font-weight:700; font-size:1.22rem; letter-spacing:.01em; text-shadow:0 2px 10px rgba(0,0,0,.55); }
+  .cast .where { display:block; font-size:.86rem; color:var(--soft); margin-top:1px; }
   .cast .wide { grid-column:1 / -1; }
 
   .bio p { font-size:1.08rem; color:var(--soft); margin-bottom:22px; text-align:left; }
@@ -166,7 +171,7 @@
   footer { margin-top:56px; font-size:.95rem; color:var(--soft); letter-spacing:.04em; }
 
   /* the network bug, corner of the station page */
-  .bug { position:fixed; right:20px; bottom:14px; width:84px; height:auto; z-index:2; opacity:.92; pointer-events:none; }
+  .bug { position:fixed; right:18px; bottom:12px; width:62px; height:auto; z-index:2; opacity:.78; pointer-events:none; }
 </style>
 </head>
 <body>
@@ -221,7 +226,7 @@
       <a href="characters/hola.html"><img src="img/hola.jpg" alt="Hola" loading="lazy"><span class="who"><span class="name">Hola</span><span class="where">sea lion — Galápagos</span></span></a>
       <a href="characters/lundy.html"><img src="img/lundy.jpg" alt="Lundy" loading="lazy"><span class="who"><span class="name">Lundy</span><span class="where">puffin — Puffin Island</span></span></a>
       <a href="characters/hattie.html"><img src="img/hattie.jpg" alt="Hattie" loading="lazy"><span class="who"><span class="name">Hattie</span><span class="where">hippopotamus — the Nile</span></span></a>
-      <div class="tile wide"><span class="who"><span class="name">The Spirit Squad</span><span class="where">Walker, Wyatt, Willow, Whitley — they hold the Time Out for the Land Line, with Coach West</span></span></div>
+      <div class="tile wide"><img src="img/spirit-squad.jpg" alt="The Spirit Squad — Walker, Wyatt, Willow and Whitley" loading="lazy"><span class="who"><span class="name">The Spirit Squad</span><span class="where">Walker, Wyatt, Willow, Whitley — they hold the Time Out for the Land Line, with Coach West</span></span></div>
     </div>
   </section>
 
