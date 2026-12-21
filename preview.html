@@ -81,6 +81,7 @@
   @font-face { font-family: "NEXA"; src: url("Nexa-Book.woff") format("woff"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "NEXA"; src: url("Nexa-Bold.woff2") format("woff2"), url("Nexa-Bold.woff") format("woff"); font-weight: 700; font-display: swap; }
 
+  html { background:#04263f; }
   :root { --deep:#04263f; --deep2:#0a4066; --aqua:#40c4ff; --white:#fff; --soft:#d8f1ff; }
   * { margin:0; padding:0; box-sizing:border-box; }
 
@@ -88,9 +89,8 @@
     font-family:"NEXA","Avenir Next","Segoe UI",Helvetica,Arial,sans-serif;
     color:var(--white); line-height:1.6; -webkit-font-smoothing:antialiased;
     background:
-      radial-gradient(120% 60% at 50% -10%, rgba(64,196,255,.55), rgba(64,196,255,0) 60%),
-      linear-gradient(180deg, #0a5d8f 0%, #063a5e 34%, var(--deep) 78%);
-    background-attachment: fixed;
+      radial-gradient(120% 480px at 50% 0, rgba(64,196,255,.55), rgba(64,196,255,0) 70%),
+      linear-gradient(180deg, #0a5d8f 0%, #074a75 26%, #063a5e 55%, #04263f 100%);
     overflow-x:hidden;
   }
 
@@ -115,7 +115,7 @@
   @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
 
   h1 { font-weight:700; font-size:2.3rem; line-height:1.15; margin-top:28px; }
-  .credit { margin-top:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--aqua); font-size:.95rem; }
+  .credit { margin-top:12px; letter-spacing:.22em; text-transform:uppercase; color:#7fdcff; font-size:1rem; font-weight:700; }
   .definition { margin-top:26px; font-size:1.22rem; font-weight:700; line-height:1.55; }
 
   section { margin-top:54px; }
@@ -166,7 +166,7 @@
   footer { margin-top:56px; font-size:.95rem; color:var(--soft); letter-spacing:.04em; }
 
   /* the network bug, corner of the station page */
-  .bug { position:fixed; right:16px; bottom:14px; width:92px; height:auto; z-index:2; opacity:.92; pointer-events:none; }
+  .bug { position:fixed; right:20px; bottom:14px; width:84px; height:auto; z-index:2; opacity:.92; pointer-events:none; }
 </style>
 </head>
 <body>
