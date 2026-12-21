@@ -131,7 +131,7 @@
     animation:float 7s ease-in-out infinite;
   }
   a.film:nth-of-type(2) { animation-delay:-3.5s; }
-  a.film img { display:block; width:100%; height:auto; }
+  a.film img, a.film video { display:block; width:100%; height:auto; }
   .film-bar { padding:18px 20px 20px; background:linear-gradient(180deg, rgba(10,64,102,.35), rgba(4,38,63,.92)); }
   .play {
     display:inline-flex; align-items:center; justify-content:center;
@@ -193,7 +193,7 @@
   <section aria-label="Watch">
     <h2>Watch</h2>
     <a class="film" href="https://youtu.be/atnNP5XG9mw">
-      <img src="img/town.jpg" alt="The Town of Treasure Triangle">
+      <video autoplay muted loop playsinline poster="img/town.jpg" src="img/welcome-snippet.mp4" aria-label="Welcome to the World of Winthrop's School of Fish — preview"></video>
       <span class="film-bar">
         <span class="play">&#9654;</span>
         <span class="film-title">Welcome to the World of Winthrop's School of Fish</span>
