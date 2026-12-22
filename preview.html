@@ -188,12 +188,48 @@
 
   /* the network bug, corner of the station page */
   .bug { position:fixed; right:18px; bottom:12px; width:62px; height:auto; z-index:2; opacity:.78; pointer-events:none; }
+
+  /* TEMP style switcher for founder eye — removed once he picks */
+  .stylebar { position:fixed; top:10px; left:50%; transform:translateX(-50%); z-index:5;
+    display:flex; gap:6px; background:rgba(4,38,63,.88); border:1px solid rgba(127,220,255,.5);
+    border-radius:999px; padding:6px; backdrop-filter:blur(6px); }
+  .stylebar button { font-family:inherit; font-weight:700; font-size:.8rem; color:var(--soft);
+    background:transparent; border:0; border-radius:999px; padding:7px 12px; cursor:pointer; }
+  .stylebar button.on { background:var(--aqua); color:var(--deep); }
+
+  /* A: no frame — portraits float on the water, edges melt into blue */
+  body.f-none .cast a, body.f-none .cast .tile, body.f-none a.film {
+    border:0; box-shadow:none; background:transparent; border-radius:26px;
+  }
+  body.f-none .cast img, body.f-none a.film video {
+    -webkit-mask-image:radial-gradient(115% 115% at 50% 50%, #000 72%, transparent 100%);
+            mask-image:radial-gradient(115% 115% at 50% 50%, #000 72%, transparent 100%);
+  }
+  /* B: hairline aqua */
+  body.f-hair .cast a, body.f-hair .cast .tile, body.f-hair a.film {
+    border:1.5px solid rgba(127,220,255,.65); box-shadow:0 14px 34px rgba(0,0,0,.45);
+  }
+  /* C: bubble circles, like the Bubble Visual */
+  body.f-bubble .cast a, body.f-bubble .cast .tile {
+    border-radius:50%; aspect-ratio:1; border:3px solid rgba(216,241,255,.9);
+    box-shadow:0 18px 40px rgba(0,0,0,.5), inset 0 0 40px rgba(64,196,255,.25);
+  }
+  body.f-bubble .cast img { width:100%; height:100%; object-fit:cover; }
+  body.f-bubble .cast .who { padding:34px 18px 16px; }
+  body.f-bubble .cast .tile.wide { aspect-ratio:auto; border-radius:26px; }
+  body.f-bubble .cast .tile.wide img { height:auto; }
 </style>
 </head>
 <body>
 <div class="water-light" aria-hidden="true"></div>
 <div class="bubbles" id="bubbles" aria-hidden="true"></div>
 
+<nav class="stylebar" aria-label="Frame styles">
+  <button data-f="f-white" class="on">White frame</button>
+  <button data-f="f-none">No frame</button>
+  <button data-f="f-hair">Hairline</button>
+  <button data-f="f-bubble">Bubbles</button>
+</nav>
 <main>
   <img class="bubble" src="img/bubble.png" alt="Winthrop — Winthrop's School of Fish">
   <h1>Winthrop's School of Fish</h1>
@@ -301,6 +337,14 @@
   ambient();
   setTimeout(function () { spurt(false); }, 1600);
 })();
+</script>
+<script>
+document.querySelectorAll('.stylebar button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.body.className = b.dataset.f === 'f-white' ? '' : b.dataset.f;
+    document.querySelectorAll('.stylebar button').forEach(function (x) { x.classList.toggle('on', x === b); });
+  });
+});
 </script>
 </body>
 </html>
