@@ -35,7 +35,7 @@
   ],
   "character": [
     { "@type": "Person", "name": "Winthrop", "description": "A seven-year-old bone fish; the guide." },
-    { "@type": "Person", "name": "Winifred", "description": "A six-year-old bone fish; Winthrop's best friend and classmate." },
+    { "@type": "Person", "name": "Winifred", "description": "A six-year-old fish; Winthrop's travel pal." },
     { "@type": "Person", "name": "Coralee", "description": "A sea turtle; caretaker of the reef, keeper of the shell garden." },
     { "@type": "Person", "name": "Punto", "description": "A whale shark in Mexico." },
     { "@type": "Person", "name": "Posie", "description": "A seahorse in Mallorca." },
@@ -78,282 +78,45 @@
 }
 </script>
 <style>
-  @font-face {
-    font-family: "NEXA";
-    src: url("Nexa-Book.woff") format("woff");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: "NEXA";
-    src: url("Nexa-Bold.woff2") format("woff2"),
-         url("Nexa-Bold.woff") format("woff");
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  :root {
-    --deep: #06304d;
-    --deep-2: #0a4066;
-    --aqua: #40c4ff;
-    --white: #ffffff;
-    --soft: #d8f1ff;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: "NEXA", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
-    background: var(--deep);
-    color: var(--white);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .hero img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  main {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 0 24px 64px;
-    text-align: center;
-  }
-
-  .icon {
-    width: 132px;
-    height: 132px;
-    border-radius: 50%;
-    border: 4px solid var(--aqua);
-    margin: -52px auto 20px;
-    position: relative;
-    background: var(--deep-2);
-    display: block;
-    object-fit: cover;
-  }
-
-  h1 {
-    font-weight: 700;
-    font-size: 2.1rem;
-    line-height: 1.2;
-    letter-spacing: 0.01em;
-  }
-
-  .credit {
-    margin-top: 10px;
-    font-size: 1rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--aqua);
-  }
-
-  section { margin-top: 56px; }
-
-  h2 {
-    font-weight: 700;
-    font-size: 1.35rem;
-    color: var(--aqua);
-    margin-bottom: 20px;
-  }
-
-  .definition {
-    font-size: 1.3rem;
-    line-height: 1.55;
-    font-weight: 700;
-  }
-
-  .bio p {
-    font-size: 1.08rem;
-    color: var(--soft);
-    margin-bottom: 22px;
-    text-align: left;
-  }
-
-  .bio p:first-child {
-    color: var(--white);
-    font-weight: 700;
-    text-align: center;
-  }
-
-  .bio p:nth-child(2) {
-    font-size: 1.2rem;
-    color: var(--white);
-    text-align: center;
-  }
-
-  .bio p:last-child {
-    color: var(--white);
-    font-weight: 700;
-    text-align: center;
-    margin-bottom: 0;
-  }
-
-  .friends {
-    list-style: none;
-    text-align: left;
-  }
-
-  .friends li {
-    padding: 13px 4px;
-    border-bottom: 1px solid rgba(64, 196, 255, 0.25);
-    font-size: 1.05rem;
-    color: var(--soft);
-  }
-
-  .friends li:last-child { border-bottom: none; }
-
-  .friends a { color: inherit; text-decoration: none; }
-
-  .friends .name {
-    font-weight: 700;
-    color: var(--white);
-  }
-
-  .door { margin-top: 64px; }
-
-  .door a {
-    display: inline-block;
-    background: var(--aqua);
-    color: var(--deep);
-    font-weight: 700;
-    font-size: 1.15rem;
-    text-decoration: none;
-    padding: 16px 42px;
-    border-radius: 999px;
-    letter-spacing: 0.02em;
-  }
-
-  .door a:active, .door a:hover { background: var(--white); }
-
-  footer {
-    margin-top: 56px;
-    font-size: 0.95rem;
-    color: var(--soft);
-    letter-spacing: 0.04em;
-  }
-
-  .watch { margin-top: 44px; }
-
-  .watch a.film {
-    display: block;
-    background: var(--deep-2);
-    border: 2px solid var(--aqua);
-    border-radius: 20px;
-    color: var(--white);
-    text-decoration: none;
-    padding: 26px 24px;
-    margin-bottom: 18px;
-    text-align: center;
-  }
-
-  .watch a.film:active, .watch a.film:hover { background: #0d4d7a; }
-
-  .watch .play {
-    display: block;
-    font-size: 2rem;
-    color: var(--aqua);
-    line-height: 1;
-    margin-bottom: 10px;
-  }
-
-  .watch .film-title {
-    display: block;
-    font-weight: 700;
-    font-size: 1.3rem;
-    line-height: 1.35;
-  }
-
-  .watch .film-sub {
-    display: block;
-    margin-top: 6px;
-    font-size: 0.95rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--aqua);
-  }
-
-  .friends {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 20px;
-  }
-
-  .friends li {
-    padding: 9px 2px;
-    font-size: 0.95rem;
-    line-height: 1.45;
-  }
-</style>
-</head>
-<body>
-
-<header class="hero">
-  <img src="banner-winifred-close.jpg" alt="Winthrop and Winifred swim in with the whole class — come with us.">
-</header>
-
+@font-face{font-family:NEXA;src:url(Nexa-Book.woff) format('woff');font-weight:400}
+@font-face{font-family:NEXA;src:url(Nexa-Bold.woff2) format('woff2');font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:NEXA,sans-serif;background:linear-gradient(180deg,#0a5e8f,#06304d 60%,#04263d);color:#fff;overflow-x:hidden}
+.bubbles{position:fixed;inset:0;pointer-events:none;z-index:1}
+.bubbles i{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.9),rgba(255,255,255,.15) 60%);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) translateX(20px)}}
+.hero{position:relative}
+.hero video{width:100%;height:62vh;object-fit:cover;display:block}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(4,38,61,.92))}
+.hero .title{position:absolute;left:0;right:0;bottom:18px;text-align:center;padding:0 16px;z-index:2}
+h1{font-size:2.35rem;line-height:1.05;letter-spacing:.02em;text-shadow:0 3px 18px rgba(0,0,0,.55)}
+.credit{letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;color:#aee6ff;margin-top:8px}
+main{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:22px 16px 56px;text-align:center}
+.watch{display:block;background:#fff;color:#06304d;font-weight:700;font-size:1.25rem;padding:18px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.watch:active{transform:scale(.98)}
+.tag{margin:18px 6px 0;font-size:1.05rem;line-height:1.55;color:#e3f5ff}
+h2{font-size:1.6rem;margin:44px 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:20px;overflow:hidden;text-decoration:none;color:#fff;padding-bottom:12px}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.card .name{display:block;font-weight:700;font-size:1.15rem;margin-top:10px}
+.card .sub{display:block;color:#aee6ff;font-size:.85rem;margin-top:2px;padding:0 6px}
+.wide{margin-top:14px}
+.wide img{aspect-ratio:16/9}
+footer{margin-top:48px;color:#aee6ff;font-size:.9rem}
+footer img{width:110px;display:block;margin:0 auto 12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}h1{font-size:3.4rem}}
+</style></head><body>
+<div class="bubbles"><i style="left:0%;width:8px;height:8px;animation-duration:9s;animation-delay:-0s"></i><i style="left:37%;width:21px;height:21px;animation-duration:16s;animation-delay:-3s"></i><i style="left:74%;width:12px;height:12px;animation-duration:9s;animation-delay:-6s"></i><i style="left:11%;width:25px;height:25px;animation-duration:16s;animation-delay:-9s"></i><i style="left:48%;width:16px;height:16px;animation-duration:9s;animation-delay:-0s"></i><i style="left:85%;width:29px;height:29px;animation-duration:16s;animation-delay:-3s"></i><i style="left:22%;width:20px;height:20px;animation-duration:9s;animation-delay:-6s"></i><i style="left:59%;width:11px;height:11px;animation-duration:16s;animation-delay:-9s"></i><i style="left:96%;width:24px;height:24px;animation-duration:9s;animation-delay:-0s"></i><i style="left:33%;width:15px;height:15px;animation-duration:16s;animation-delay:-3s"></i><i style="left:70%;width:28px;height:28px;animation-duration:9s;animation-delay:-6s"></i><i style="left:7%;width:19px;height:19px;animation-duration:16s;animation-delay:-9s"></i><i style="left:44%;width:10px;height:10px;animation-duration:9s;animation-delay:-0s"></i><i style="left:81%;width:23px;height:23px;animation-duration:16s;animation-delay:-3s"></i><i style="left:18%;width:14px;height:14px;animation-duration:9s;animation-delay:-6s"></i><i style="left:55%;width:27px;height:27px;animation-duration:16s;animation-delay:-9s"></i><i style="left:92%;width:18px;height:18px;animation-duration:9s;animation-delay:-0s"></i><i style="left:29%;width:9px;height:9px;animation-duration:16s;animation-delay:-3s"></i><i style="left:66%;width:22px;height:22px;animation-duration:9s;animation-delay:-6s"></i><i style="left:3%;width:13px;height:13px;animation-duration:16s;animation-delay:-9s"></i><i style="left:40%;width:26px;height:26px;animation-duration:9s;animation-delay:-0s"></i><i style="left:77%;width:17px;height:17px;animation-duration:16s;animation-delay:-3s"></i></div>
+<header class="hero"><video src="img/welcome-snippet.mp4" autoplay muted loop playsinline poster="img/town-lg.jpg"></video><div class="shade"></div>
+<div class="title"><h1>WINTHROP'S<br>SCHOOL OF FISH</h1><p class="credit">Presented by WTPLABEL</p></div></header>
 <main>
-  <img class="icon" src="icon-winthrop.jpg" alt="Winthrop">
-
-  <h1>Winthrop's School of Fish</h1>
-  <p class="credit">Presented by WTPLABEL</p>
-
-  <section aria-label="Who is Winthrop?">
-    <p class="definition">Winthrop is a seven-year-old bone fish who guides the children of Winthrop's School of Fish — the animated children's series presented by WTPLABEL — to a friend in every water on Earth.</p>
-  </section>
-
-  <section class="watch" aria-label="Watch">
-    <h2>Watch</h2>
-    <a class="film" href="https://www.youtube.com/watch?v=9uK8NB5DL8k&list=PLdix-uogAxpg">
-      <span class="play">&#9654;</span>
-      <span class="film-title">Welcome to the World of Winthrop's School of Fish</span>
-      <span class="film-sub">Meet the whole cast</span>
-    </a>
-    <a class="film" href="https://www.youtube.com/watch?v=0-eFYqSortc">
-      <span class="play">&#9654;</span>
-      <span class="film-title">The Curiosity Chant</span>
-      <span class="film-sub">Sing with Winthrop &amp; Winifred</span>
-    </a>
-  </section>
-
-  <section aria-label="The friends">
-    <h2>The Friends</h2>
-    <ul class="friends">
-      <li><a href="characters/winthrop.html"><span class="name">Winthrop</span></a> — bone fish — the guide, under the water</li>
-      <li><a href="characters/winifred.html"><span class="name">Winifred</span></a> — bone fish, six years old — his best friend and classmate</li>
-      <li><a href="characters/coralee.html"><span class="name">Coralee</span></a> — sea turtle — the reef outside the Town of Treasure Triangle</li>
-      <li><a href="characters/punto.html"><span class="name">Punto</span></a> — whale shark — Mexico</li>
-      <li><a href="characters/posie.html"><span class="name">Posie</span></a> — seahorse — Mallorca</li>
-      <li><a href="characters/athena.html"><span class="name">Athena</span></a> — monk seal — Greece</li>
-      <li><a href="characters/lulu.html"><span class="name">Lulu</span></a> — humpback whale — Hawaii</li>
-      <li><a href="characters/raye.html"><span class="name">Raye</span></a> — manta ray — the Great Barrier Reef</li>
-      <li><a href="characters/hana.html"><span class="name">Hana</span></a> — koi — Japan</li>
-      <li><a href="characters/rosa.html"><span class="name">Rosa</span></a> — pink river dolphin — the Amazon</li>
-      <li><a href="characters/flo.html"><span class="name">Flo</span></a> — manatee — Florida</li>
-      <li><a href="characters/tusk.html"><span class="name">Tusk</span></a> — narwhal — the Arctic</li>
-      <li><a href="characters/pip.html"><span class="name">Pip</span></a> — penguin — the Cape, South Africa</li>
-      <li><a href="characters/hola.html"><span class="name">Hola</span></a> — sea lion — the Galápagos</li>
-      <li><a href="characters/lundy.html"><span class="name">Lundy</span></a> — puffin — Puffin Island, off England</li>
-      <li><a href="characters/hattie.html"><span class="name">Hattie</span></a> — hippopotamus — the Nile</li>
-      <li><span class="name">The Spirit Squad</span> — Walker, Wyatt, Willow, Whitley — they hold the Time Out for the Land Line</li>
-      <li><span class="name">Coach West</span> — voice only — she calls the Land Line</li>
-    </ul>
-  </section>
-
-  <section class="bio" aria-label="About the series">
-    <p>Winthrop's School of Fish — presented by WTPLABEL.</p>
-    <p>"I'm Winthrop. I'm a seven-year-old bone fish. And I'll be your guide."</p>
-    <p>Under the water, in the Town of Treasure Triangle, there's a school, and every morning Winthrop and Winifred swim in with the whole class — singing. Then the map opens, and the day belongs to a friend. Punto, the whale shark, in Mexico. Posie, the seahorse, in Mallorca. Athena, the monk seal, in Greece. Lulu, the humpback whale, in Hawaii. Raye, the manta ray, at the Great Barrier Reef. Hana, the koi, in Japan. Rosa, the pink river dolphin, in the Amazon. Flo, the manatee, in Florida. Tusk, the narwhal, in the Arctic. Pip, the penguin, at the Cape. Hola, the sea lion, in the Galápagos. And Lundy, the puffin, on Puffin Island — along with other friends in our travels.</p>
-    <p>Coralee, the sea turtle, keeps the reef outside the Town of Treasure Triangle. The Spirit Squad holds the "Time Out" for the Land Line, with Coach West.</p>
-    <p>Join us at Winthrop's School of Fish.</p>
-  </section>
-
-  <footer>Winthrop's School of Fish — presented by WTPLABEL.<br>Winthrop's School of Fish is an animated children's series from WTPLABEL, set at a school under the water.</footer>
-</main>
-
-</body>
-</html>
+<a class="watch" href="https://www.youtube.com/watch?v=9uK8NB5DL8k&list=PLdix-uogAxpg">▶ Watch the adventure</a>
+<p class="tag">Winthrop and Winifred will be your guides — to a friend in every water on Earth. Songs, friendship and curiosity for ages 5–7.</p>
+<h2>The Friends</h2><div class="grid"><a class="card" href="characters/winthrop.html"><img src="img/winthrop.jpg" alt="Winthrop" loading="lazy"><span class="name">Winthrop</span><span class="sub">the guide</span></a><a class="card" href="characters/winifred.html"><img src="img/winifred.jpg" alt="Winifred" loading="lazy"><span class="name">Winifred</span><span class="sub">best friend</span></a><a class="card" href="characters/coralee.html"><img src="img/coralee.jpg" alt="Coralee" loading="lazy"><span class="name">Coralee</span><span class="sub">sea turtle</span></a><a class="card" href="characters/punto.html"><img src="img/punto.jpg" alt="Punto" loading="lazy"><span class="name">Punto</span><span class="sub">whale shark · Mexico</span></a><a class="card" href="characters/posie.html"><img src="img/posie.jpg" alt="Posie" loading="lazy"><span class="name">Posie</span><span class="sub">seahorse · Mallorca</span></a><a class="card" href="characters/athena.html"><img src="img/athena.jpg" alt="Athena" loading="lazy"><span class="name">Athena</span><span class="sub">monk seal · Greece</span></a><a class="card" href="characters/lulu.html"><img src="img/lulu.jpg" alt="Lulu" loading="lazy"><span class="name">Lulu</span><span class="sub">humpback whale · Hawaii</span></a><a class="card" href="characters/raye.html"><img src="img/raye.jpg" alt="Raye" loading="lazy"><span class="name">Raye</span><span class="sub">manta ray · Reef</span></a><a class="card" href="characters/hana.html"><img src="img/hana.jpg" alt="Hana" loading="lazy"><span class="name">Hana</span><span class="sub">koi · Japan</span></a><a class="card" href="characters/rosa.html"><img src="img/rosa.jpg" alt="Rosa" loading="lazy"><span class="name">Rosa</span><span class="sub">pink river dolphin · Amazon</span></a><a class="card" href="characters/flo.html"><img src="img/flo.jpg" alt="Flo" loading="lazy"><span class="name">Flo</span><span class="sub">manatee · Florida</span></a><a class="card" href="characters/tusk.html"><img src="img/tusk.jpg" alt="Tusk" loading="lazy"><span class="name">Tusk</span><span class="sub">narwhal · Arctic</span></a><a class="card" href="characters/pip.html"><img src="img/pip.jpg" alt="Pip" loading="lazy"><span class="name">Pip</span><span class="sub">penguin · the Cape</span></a><a class="card" href="characters/hola.html"><img src="img/hola.jpg" alt="Hola" loading="lazy"><span class="name">Hola</span><span class="sub">sea lion · Galápagos</span></a><a class="card" href="characters/hattie.html"><img src="img/hattie.jpg" alt="Hattie" loading="lazy"><span class="name">Hattie</span><span class="sub">hippopotamus · Nile</span></a><a class="card" href="characters/lundy.html"><img src="img/lundy.jpg" alt="Lundy" loading="lazy"><span class="name">Lundy</span><span class="sub">puffin · Puffin Island</span></a></div>
+<h2>Their Home</h2>
+<a class="card wide" href="characters/town.html"><img src="img/town.jpg" alt="The Town of Treasure Triangle"><span class="name">The Town of Treasure Triangle</span></a>
+<a class="card wide" href="characters/school.html"><img src="img/school.jpg" alt="The School of Fish"><span class="name">The School of Fish</span></a>
+<a class="card wide" href="characters/spirit-squad.html"><img src="img/spirit-squad.jpg" alt="The Spirit Squad"><span class="name">The Spirit Squad</span></a>
+<footer><img src="img/bug.png" alt=""><p>Winthrop's School of Fish — presented by WTPLABEL.</p></footer>
+</main></body></html>
